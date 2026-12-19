@@ -13,7 +13,8 @@ dependencies = [
     "fastapi[standard]",
     "pydantic>=2",
     "pydantic-settings>=2",
-    "httpx"
+    "httpx",
+    "openai"
 ]
 
 [project.optional-dependencies]
@@ -29,3 +30,4 @@ include = ["app*"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

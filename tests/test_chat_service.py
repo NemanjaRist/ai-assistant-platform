@@ -1,29 +1,29 @@
-from unittest.mock import AsyncMock, patch
+from unittest.mock import AsyncMock
 
 import pytest
 
-from app.core.config import Settings
-from app.schemas.chat import ChatRequest
+from app.providers.base import LLMProvider
+from app.schemas.chat import ChatRequest, ChatResponse
 from app.services.chat_service import ChatService
 
 
 @pytest.mark.asyncio
-async def test_chat_returns_expected_response():
-    # Arrange
-    settings = Settings(llm_model="test-model")
-    service = ChatService(settings)
+async def test_chat_returns_provider_response():
 
-    request = ChatRequest(message="Hello AI")
+    provider = AsyncMock(spec=LLMProvider)
 
-    # Act
-    with patch(
-        "app.services.chat_service.asyncio.sleep",
-        new_callable=AsyncMock
-    ) as mock_sleep:
-        response = await service.chat(request)
+    provider.generate.return_value = ChatResponse(
+        message="AI response",
+        model="test-model"
+    )
 
-    # Assert
-    assert response.message == "You said: Hello AI"
+    service = ChatService(provider)
+
+    response = await service.chat(
+        ChatRequest(message="Hello AI")
+    )
+
+    assert response.message == "AI response"
     assert response.model == "test-model"
 
-    mock_sleep.assert_awaited_once_with(3)
+    provider.generate.assert_awaited_once_with("Hello AI")

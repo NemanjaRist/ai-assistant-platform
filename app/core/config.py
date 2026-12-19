@@ -11,10 +11,12 @@ class Settings(BaseSettings):
     app_version: str = "0.1.0"
     app_env: Literal["development", "testing", "production"] = "development"
 
-    llm_provider: str = "mock"
+    llm_provider: Literal["mock", "ollama"] = "mock"
     llm_model: str = "mock-model"
-    llm_api_key: SecretStr = SecretStr("")
-    llm_timeout: float = Field(default=30.0, gt=0)
+    llm_base_url: str = "http://127.0.0.1:11434/v1/"
+    llm_timeout: float = Field(default=120.0, gt=0)
+    llm_max_output_tokens: int = Field(default=512, gt=0)
+    llm_temperature: float = Field(default=0.3, ge=0, le=2)
 
     model_config = SettingsConfigDict(
         env_file=".env",

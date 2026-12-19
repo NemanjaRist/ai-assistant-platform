@@ -45,7 +45,8 @@ def test_chat_endpoint(client, mock_chat_service):
 
     assert response.json() == {
         "message": "Mock AI response",
-        "model": "test-model"
+        "model": "test-model",
+        "usage": None
     }
 
     mock_chat_service.chat.assert_awaited_once()
@@ -53,6 +54,7 @@ def test_chat_endpoint(client, mock_chat_service):
     request = mock_chat_service.chat.call_args.args[0]
 
     assert request.message == "Hello AI"
+
 
 @pytest.mark.parametrize(
     "payload",
